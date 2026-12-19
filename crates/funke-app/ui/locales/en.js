@@ -140,6 +140,8 @@ window.FUNKE_STRINGS.en = {
   "settings.placeholder.desc": "Hint text in the empty search field.",
   "settings.behavior.hideblur.label": "Hide when it loses focus",
   "settings.behavior.hideblur.desc": "Dismiss the bar when you click away. Off keeps it up until Esc.",
+  "settings.behavior.games.label": "Pause hotkeys in games",
+  "settings.behavior.games.desc": "While a fullscreen or mouse-capturing app is in front, the key combination goes to it.",
   "settings.behavior.clearhide.label": "Clear query on hide",
   "settings.behavior.clearhide.desc": "Forget the typed text each time the bar hides.",
   "settings.presets.label": "Presets",

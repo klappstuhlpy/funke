@@ -224,6 +224,7 @@ function renderAll() {
 
   document.getElementById("hide-on-blur").setAttribute("aria-checked", String(settings.hide_on_blur));
   document.getElementById("clear-on-hide").setAttribute("aria-checked", String(settings.clear_on_hide));
+  document.getElementById("pause-in-games").setAttribute("aria-checked", String(settings.pause_hotkeys_in_games));
 
   const engine = document.getElementById("engine");
   if (engine.options.length) engine.value = settings.web_engine;
@@ -362,6 +363,10 @@ function buildStaticControls() {
   document
     .getElementById("clear-on-hide")
     .addEventListener("click", () => save({ clear_on_hide: !settings.clear_on_hide }));
+
+  document
+    .getElementById("pause-in-games")
+    .addEventListener("click", () => save({ pause_hotkeys_in_games: !settings.pause_hotkeys_in_games }));
 
   document.getElementById("autostart").addEventListener("click", () => save({ autostart: !settings.autostart }));
 

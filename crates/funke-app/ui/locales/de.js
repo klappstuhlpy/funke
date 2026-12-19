@@ -132,6 +132,8 @@ window.FUNKE_STRINGS.de = {
   "settings.placeholder.desc": "Hinweistext im leeren Suchfeld.",
   "settings.behavior.hideblur.label": "Ausblenden bei Fokusverlust",
   "settings.behavior.hideblur.desc": "Leiste schließen, wenn du wegklickst. Aus lässt sie bis Esc offen.",
+  "settings.behavior.games.label": "Hotkeys in Spielen pausieren",
+  "settings.behavior.games.desc": "Ist eine Vollbild- oder mausfangende App vorn, geht die Tastenkombination an sie.",
   "settings.behavior.clearhide.label": "Eingabe beim Ausblenden löschen",
   "settings.behavior.clearhide.desc": "Den Text bei jedem Ausblenden vergessen.",
   "settings.presets.label": "Voreinstellungen",

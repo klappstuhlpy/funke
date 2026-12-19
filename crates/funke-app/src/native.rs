@@ -150,3 +150,117 @@ pub fn round_corners(hwnd: isize) {
         )
     };
 }
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+struct Rect {
+    left: i32,
+    top: i32,
+    right: i32,
+    bottom: i32,
+}
+
+#[repr(C)]
+struct MonitorInfo {
+    size: u32,
+    monitor: Rect,
+    work: Rect,
+    flags: u32,
+}
+
+#[link(name = "user32")]
+extern "system" {
+    fn GetClipCursor(rect: *mut Rect) -> i32;
+    fn GetSystemMetrics(index: i32) -> i32;
+    fn GetWindowRect(hwnd: isize, rect: *mut Rect) -> i32;
+    fn GetWindowLongW(hwnd: isize, index: i32) -> i32;
+    fn GetClassNameW(hwnd: isize, buf: *mut u16, len: i32) -> i32;
+    fn MonitorFromWindow(hwnd: isize, flags: u32) -> isize;
+    fn GetMonitorInfoW(monitor: isize, info: *mut MonitorInfo) -> i32;
+}
+
+const GWL_STYLE: i32 = -16;
+const WS_CAPTION: u32 = 0x00C0_0000;
+const MONITOR_DEFAULTTONEAREST: u32 = 2;
+const SM_CXVIRTUALSCREEN: i32 = 78;
+const SM_CYVIRTUALSCREEN: i32 = 79;
+
+/// Is the cursor held to less than the whole desktop?
+fn confined(clip: Rect, width: i32, height: i32) -> bool {
+    clip.right - clip.left < width || clip.bottom - clip.top < height
+}
+
+/// A window without a title bar that covers its whole monitor. The caption test keeps a
+/// maximized window (auto-hidden taskbar) from counting.
+fn fullscreen(window: Rect, monitor: Rect, style: u32) -> bool {
+    style & WS_CAPTION != WS_CAPTION
+        && window.left <= monitor.left
+        && window.top <= monitor.top
+        && window.right >= monitor.right
+        && window.bottom >= monitor.bottom
+}
+
+/// Does the foreground window behave like a game: mouse captured, or borderless fullscreen?
+pub fn is_game_like(hwnd: isize) -> bool {
+    // SAFETY: plain queries into correctly sized, locally owned buffers.
+    unsafe {
+        let mut class = [0u16; 32];
+        let len = GetClassNameW(hwnd, class.as_mut_ptr(), class.len() as i32).max(0) as usize;
+        // The desktop itself covers the monitor.
+        if matches!(String::from_utf16_lossy(&class[..len]).as_str(), "Progman" | "WorkerW") {
+            return false;
+        }
+        let mut clip = Rect::default();
+        if GetClipCursor(&mut clip) != 0
+            && confined(
+                clip,
+                GetSystemMetrics(SM_CXVIRTUALSCREEN),
+                GetSystemMetrics(SM_CYVIRTUALSCREEN),
+            )
+        {
+            return true;
+        }
+        let mut window = Rect::default();
+        let mut info = MonitorInfo {
+            size: std::mem::size_of::<MonitorInfo>() as u32,
+            monitor: Rect::default(),
+            work: Rect::default(),
+            flags: 0,
+        };
+        GetWindowRect(hwnd, &mut window) != 0
+            && GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &mut info) != 0
+            && fullscreen(window, info.monitor, GetWindowLongW(hwnd, GWL_STYLE) as u32)
+    }
+}
+
+#[cfg(test)]
+mod game_tests {
+    use super::*;
+
+    #[test]
+    fn fullscreen_and_capture_are_told_from_ordinary_windows() {
+        let screen = Rect {
+            left: 0,
+            top: 0,
+            right: 1920,
+            bottom: 1080,
+        };
+        let maximized = Rect {
+            left: -8,
+            top: -8,
+            right: 1928,
+            bottom: 1088,
+        };
+        let small = Rect {
+            left: 100,
+            top: 100,
+            right: 900,
+            bottom: 700,
+        };
+        assert!(fullscreen(screen, screen, 0));
+        assert!(!fullscreen(maximized, screen, WS_CAPTION));
+        assert!(!fullscreen(small, screen, 0));
+        assert!(confined(small, 1920, 1080));
+        assert!(!confined(screen, 1920, 1080));
+    }
+}

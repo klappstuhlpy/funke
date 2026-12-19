@@ -138,6 +138,10 @@ pub struct Settings {
     /// Clear the typed query when the overlay hides. Off preserves it across summons.
     #[serde(default = "default_true")]
     pub clear_on_hide: bool,
+    /// Release the global hotkeys while a fullscreen or mouse-capturing app is in front, so
+    /// the chord reaches the game instead of summoning the overlay.
+    #[serde(default = "default_true")]
+    pub pause_hotkeys_in_games: bool,
 }
 
 /// A second hotkey that opens the overlay already scoped to one source.
@@ -247,6 +251,7 @@ impl Default for Settings {
             placeholder: String::new(),
             hide_on_blur: true,
             clear_on_hide: true,
+            pause_hotkeys_in_games: true,
         }
     }
 }

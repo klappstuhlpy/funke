@@ -1218,6 +1218,32 @@ fn unregister_hotkeys(app: &AppHandle, settings: &Settings) {
     }
 }
 
+/// A registered chord is swallowed system-wide, so ignoring the press would not be enough:
+/// while a game is in front, the hotkeys are given back to Windows and taken again after.
+fn watch_for_games(app: AppHandle) {
+    std::thread::spawn(move || {
+        let mut paused = false;
+        loop {
+            std::thread::sleep(std::time::Duration::from_millis(250));
+            // Cloned, not held: (un)registering waits on the main thread, which may be
+            // waiting for this lock in `save_settings`.
+            let settings = app.state::<AppState>().settings.read().unwrap().clone();
+            let busy = settings.pause_hotkeys_in_games && focus::foreground_window().is_some_and(native::is_game_like);
+            if busy == paused {
+                continue;
+            }
+            paused = busy;
+            if busy {
+                unregister_hotkeys(&app, &settings);
+            } else {
+                for (hotkey, error) in register_hotkeys(&app, &settings) {
+                    eprintln!("failed to register {hotkey}: {error}");
+                }
+            }
+        }
+    });
+}
+
 fn launch(target: &str) -> std::io::Result<()> {
     if target.starts_with("shell:") {
         // AUMIDs (Start Menu / Store apps) can only be launched through the shell.
@@ -1591,6 +1617,7 @@ fn main() {
             for (hotkey, error) in register_hotkeys(app.handle(), &settings) {
                 eprintln!("failed to register {hotkey}: {error} — is another launcher (e.g. PowerToys Run) using it?");
             }
+            watch_for_games(app.handle().clone());
 
             // Re-assert the persisted choice; the registry entry may have been removed
             // externally (e.g. via Task Manager's startup tab).
