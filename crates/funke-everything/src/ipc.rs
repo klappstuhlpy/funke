@@ -244,7 +244,9 @@ fn dword(bytes: &[u8], at: usize) -> Option<u32> {
 fn wide_at(bytes: &[u8], at: usize) -> Option<String> {
     let tail = bytes.get(at..)?;
     let units: Vec<u16> = tail
-        .chunks_exact(2)
+        .as_chunks::<2>()
+        .0
+        .iter()
         .map(|pair| u16::from_le_bytes([pair[0], pair[1]]))
         .take_while(|&unit| unit != 0)
         .collect();

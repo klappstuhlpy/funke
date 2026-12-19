@@ -17,7 +17,7 @@ If you'd rather build something *for* Funke than change Funke itself, write a
 
 ## Development setup
 
-- Windows 10/11, Rust stable ≥ 1.85 (the Tauri tree uses edition-2024 crates).
+- Windows 10/11, Rust stable ≥ 1.88.
 - WebView2 (preinstalled on Windows 11).
 
 ```bash

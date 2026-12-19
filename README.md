@@ -11,7 +11,7 @@
   <br>
 
   [![CI](https://img.shields.io/github/actions/workflow/status/klappstuhlpy/funke/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/klappstuhlpy/funke/actions/workflows/ci.yml)
-  ![Rust](https://img.shields.io/badge/Rust-1.85%2B-d97757?style=flat-square&logo=rust&logoColor=white)
+  ![Rust](https://img.shields.io/badge/Rust-1.88%2B-d97757?style=flat-square&logo=rust&logoColor=white)
   ![Tauri](https://img.shields.io/badge/Tauri-v2-262624?style=flat-square&logo=tauri&logoColor=ffc131)
   ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-262624?style=flat-square)
   ![Plugins](https://img.shields.io/badge/Plugins-JSON--RPC%20over%20stdio-d97757?style=flat-square)
@@ -184,7 +184,7 @@ Builds are not code-signed yet, so SmartScreen will warn on first run — "More 
 
 ## Development
 
-Requires Rust ≥ 1.85 and Windows 10/11 (WebView2 is preinstalled on Windows 11).
+Requires Rust ≥ 1.88 and Windows 10/11 (WebView2 is preinstalled on Windows 11).
 
 ```bash
 cargo run -p funke-app        # build & run (first build takes a few minutes)

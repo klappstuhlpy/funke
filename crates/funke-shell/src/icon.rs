@@ -83,8 +83,8 @@ unsafe fn read_bgra(bitmap: HBITMAP) -> Option<Vec<u8>> {
         return None;
     }
     // BGRA -> RGBA; icons drawn without an alpha channel come back fully transparent.
-    let opaque = pixels.chunks_exact(4).all(|px| px[3] == 0);
-    for px in pixels.chunks_exact_mut(4) {
+    let opaque = pixels.as_chunks::<4>().0.iter().all(|px| px[3] == 0);
+    for px in pixels.as_chunks_mut::<4>().0 {
         px.swap(0, 2);
         if opaque {
             px[3] = 255;
