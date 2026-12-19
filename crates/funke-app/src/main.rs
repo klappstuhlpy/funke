@@ -1228,7 +1228,13 @@ fn watch_for_games(app: AppHandle) {
             // Cloned, not held: (un)registering waits on the main thread, which may be
             // waiting for this lock in `save_settings`.
             let settings = app.state::<AppState>().settings.read().unwrap().clone();
-            let busy = settings.pause_hotkeys_in_games && focus::foreground_window().is_some_and(native::is_game_like);
+            // Never for a browser: a web page can go fullscreen or lock the pointer, take the
+            // released chord and draw a fake overlay asking for the master password.
+            let busy = settings.pause_hotkeys_in_games
+                && focus::foreground_window().is_some_and(|hwnd| {
+                    native::is_game_like(hwnd)
+                        && !focus::process_name(hwnd).is_some_and(|p| funke_shell::is_browser_process(&p))
+                });
             if busy == paused {
                 continue;
             }

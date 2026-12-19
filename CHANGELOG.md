@@ -9,6 +9,10 @@ The launcher version is the single source of truth in `crates/funke-app/Cargo.to
 
 ## [Unreleased]
 
+### Security
+- **Browsers keep the hotkeys taken.** 0.10.1 also released them for a fullscreen or
+  pointer-locked web page, which could then imitate the overlay.
+
 ## [0.10.1] - 2026-12-20
 
 ### Fixed
