@@ -9,6 +9,13 @@ The launcher version is the single source of truth in `crates/funke-app/Cargo.to
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-20
+
+### Fixed
+- **Hotkeys no longer steal key combinations from games.** While a fullscreen or mouse-capturing
+  app is in front, the summon and scope hotkeys are released so the chord reaches it. Toggle under
+  Settings → Behavior (on by default).
+
 ## [0.10.0]  - 2026-07-22
 
 ### Added
@@ -705,7 +712,8 @@ plugin foundation.
 - Repo went public with `LICENSE` (MIT), `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, and
   `CODE_OF_CONDUCT.md`.
 
-[Unreleased]: https://github.com/klappstuhlpy/funke/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/klappstuhlpy/funke/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/klappstuhlpy/funke/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/klappstuhlpy/funke/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/klappstuhlpy/funke/compare/v0.8.2...v0.9.0
 [0.8.2]: https://github.com/klappstuhlpy/funke/compare/v0.8.1...v0.8.2
