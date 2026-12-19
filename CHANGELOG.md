@@ -9,6 +9,8 @@ The launcher version is the single source of truth in `crates/funke-app/Cargo.to
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-20
+
 ### Security
 - **Browsers keep the hotkeys taken.** 0.10.1 also released them for a fullscreen or
   pointer-locked web page, which could then imitate the overlay.
@@ -716,7 +718,8 @@ plugin foundation.
 - Repo went public with `LICENSE` (MIT), `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, and
   `CODE_OF_CONDUCT.md`.
 
-[Unreleased]: https://github.com/klappstuhlpy/funke/compare/v0.10.1...HEAD
+[Unreleased]: https://github.com/klappstuhlpy/funke/compare/v0.10.2...HEAD
+[0.10.2]: https://github.com/klappstuhlpy/funke/compare/v0.10.1...v0.10.2
 [0.10.1]: https://github.com/klappstuhlpy/funke/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/klappstuhlpy/funke/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/klappstuhlpy/funke/compare/v0.8.2...v0.9.0
